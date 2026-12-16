@@ -53,9 +53,14 @@ env:
   # DATABRICKS_TEST_TOKEN: ${{ secrets.DATABRICKS_TEST_TOKEN }}
   # DATABRICKS_TEST_ENDPOINT: ${{ secrets.DATABRICKS_TEST_ENDPOINT }}
 
+permissions:
+  contents: read
+
 jobs:
   gh_pages:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     defaults:
       run:
         # Run tests from integration_tests sub dir
