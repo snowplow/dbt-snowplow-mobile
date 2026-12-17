@@ -8,9 +8,15 @@ on:
       - '.github/labels.yml'
       - '.github/workflows/labels.yml'
 
+permissions:
+  contents: read
+
 jobs:
   labeler:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
     steps:
       -
         name: Checkout

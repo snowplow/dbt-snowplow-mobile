@@ -15,6 +15,9 @@ on:
 env:
   package_name: snowplow-mobile
 
+permissions:
+  contents: read
+
 jobs:
   version_check:
     runs-on: ubuntu-latest
@@ -59,6 +62,8 @@ jobs:
     if: ${{ needs.version_check.outputs.new_version == 'yes' }}
     needs: ['version_check']
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
 
     steps:
 
@@ -93,6 +98,8 @@ jobs:
     if: ${{ needs.version_check.outputs.new_version == 'yes' }}
     needs: ["version_check", "tagging"]
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
 
     steps:
     - name: Checkout code
